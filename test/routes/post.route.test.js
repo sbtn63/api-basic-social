@@ -393,4 +393,15 @@ describe('Actions posts', () => {
     expect(res.body.message).to.equal(SERVICE_MESSAGES.POST_LIST);
     expect(res.body.data.length).to.equal(1);
   });
+
+  it('Should get my feed', async () => {
+    const token = generateJwt(newUser.id);
+
+    const res = await request(app)
+      .get(`/api/v1/posts/me?offset=0&limit=10`)
+      .set('Authorization', `Bearer ${token}`)
+      .expect(200);
+
+    expect(res.body.message).to.equal(SERVICE_MESSAGES.POST_LIST);
+  });
 });

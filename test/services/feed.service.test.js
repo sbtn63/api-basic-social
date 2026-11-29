@@ -3,7 +3,7 @@ import { expect } from 'chai';
 import { models } from '../../src/libs/sequelize.js';
 import { deleteData } from '../utils.js';
 import { createFollow} from '../../src/services/userFollow.service.js';
-import { feed, findAllPosts, findPostFollowingUser } from '../../src/services/feed.service.js';
+import { feed, findAllPosts, findPostFollowingUser, postsByUser, findAllPostByUser } from '../../src/services/feed.service.js';
 import ResponseSuccess from '../../src/schemas/responseSuccess.schema.js';
 import { SERVICE_MESSAGES } from '../../src/services/consts.js';
 
@@ -49,5 +49,18 @@ describe('FEED Test', () => {
     const posts = await findPostFollowingUser([newFollowed.id]);
     expect(posts).to.be.an('array');
     expect(posts.length).equal(1);
+  });
+
+  it('Should Validate My Feed', async () => {
+    const posts = await findAllPostByUser(newFollowed.id);
+    expect(posts).to.be.an('array');
+  });
+
+  it('Should Validate My Feed Service', async () => {
+    const response = await postsByUser(newFollowed.id);
+    expect(response.data).to.be.an('array');
+    expect(response).to.be.instanceOf(ResponseSuccess);
+    expect(response.message).to.be.equal(SERVICE_MESSAGES.POST_LIST);
+    expect(response.status).to.be.equal(200);
   });
 });
