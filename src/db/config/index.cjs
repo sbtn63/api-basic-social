@@ -20,6 +20,9 @@ module.exports = {
     dialect: config.dbDialect,
     seederStorage: 'sequelize',
     seederStorageTableName: 'SequelizeData',
+    dialectOptions: {
+      allowPublicKeyRetrieval: true,
+    },
   },
   qa: {
     host: config.dbHost,
